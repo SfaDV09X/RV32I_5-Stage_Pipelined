@@ -2,16 +2,14 @@
 
 ## Overview
 
-A 5-stage (Fetch, Decode, Execute, Memory, Writeback) pipelined implementation of the RISC-V RV32I base integer ISA in SystemVerilog. The processor includes a hazard unit with full data forwarding (EX-EX and MEM-EX paths), load-use stall detection, and branch/jump flush logic. A self-checking testbench validates correct in-order retirement of instructions against a reference result.
+This repository contains a 5-stage pipelined processor (Fetch, Decode, Execute, Memory, Writeback) that implements the RISC-V RV32I instruction set in SystemVerilog, extended with CSR instructions, precise machine-mode traps and a machine timer interrupt.
 
-## Architecture
-
-![RV32I 5-Stage Pipelined Datapath](RV32I_Pipelined.png)
+The design was checked against the official RISC-V architectural tests (riscv-arch-test, ACT4 framework) with the Sail reference model: all tests pass.
 
 ## Repository Structure
 
 ```
-RV32I_Pipelined/
+RV32I_5-Stage_Pipelined/
 ├── RTL/
 │   ├── top.sv
 │   ├── riscv.sv
@@ -20,7 +18,11 @@ RV32I_Pipelined/
 │   ├── controller.sv
 │   ├── maindec.sv
 │   ├── aludec.sv
+│   ├── instrchk.sv
+│   ├── csr.sv
 │   ├── alu.sv
+│   ├── branchcmp.sv
+│   ├── lsu.sv
 │   ├── regfile.sv
 │   ├── extend.sv
 │   ├── adder.sv
@@ -30,17 +32,18 @@ RV32I_Pipelined/
 │   ├── flopenr.sv
 │   ├── floprc.sv
 │   ├── flopenrc.sv
-│   ├── imem.sv
-│   └── dmem.sv
+│   ├── pma.sv
+│   ├── clint.sv
+│   └── mem.sv
 ├── TB/
 │   └── testbench.sv
 ├── TEST/
 │   ├── rvtest.s
 │   └── rvtest.hex
-├── RV32I_Pipelined.png
 └── README.md
 ```
 
 ## References
 
 - Hennessy, J. L. & Patterson, D. A. — *Computer Architecture: A Quantitative Approach*, 5th Edition. Morgan Kaufmann, 2012.
+- *The RISC-V Instruction Set Manual, Volume I: Unprivileged Architecture* and *Volume II: Privileged Architecture*, version 20260120, RISC-V International — https://docs.riscv.org

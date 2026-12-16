@@ -1,28 +1,26 @@
 module alu(input  logic [31:0] a, b,
-           input  logic [2:0]  alucontrol,
+           input  logic [3:0]  alucontrol,
            output logic [31:0] result,
            output logic        zero);
 
-    logic [31:0] condinvb, sum;
-    logic        v, isAddSub;
-
-    assign condinvb = alucontrol[0] ? ~b : b;
-    assign sum      = a + condinvb + alucontrol[0];
-    assign isAddSub = ~alucontrol[2] & ~alucontrol[1]
-                    | ~alucontrol[1] & alucontrol[0];
+    logic signed [31:0] sa;
+    assign sa = a;
 
     always_comb
         case(alucontrol)
-            3'b000: result = sum;
-            3'b001: result = sum;
-            3'b010: result = a & b;
-            3'b011: result = a | b;
-            3'b100: result = a ^ b;
-            3'b101: result = {31'b0, sum[31] ^ v};
-            default: result = 32'bx;
+            4'b0000: result = a + b;
+            4'b0001: result = a - b;
+            4'b0010: result = a & b;
+            4'b0011: result = a | b;
+            4'b0100: result = a ^ b;
+            4'b0101: result = {31'b0, ($signed(a) < $signed(b))};
+            4'b0110: result = {31'b0, (a < b)};
+            4'b0111: result = a << b[4:0];
+            4'b1000: result = a >> b[4:0];
+            4'b1001: result = sa >>> b[4:0];
+            default: result = 32'b0;
         endcase
 
     assign zero = (result == 32'b0);
-    assign v    = ~(alucontrol[0] ^ a[31] ^ b[31]) & (a[31] ^ sum[31]) & isAddSub;
 
 endmodule

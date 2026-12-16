@@ -24,10 +24,10 @@ module testbench();
             $display("t=%0t  sw  adr=%0d  data=%0d (0x%08h)",
                      $time, DataAdr, $signed(WriteData), WriteData);
 
-            if (DataAdr == 32'd100 && WriteData == 32'd25) begin
+            if (DataAdr == 32'h80001064 && WriteData == 32'd25) begin
                 $display("Simulation succeeded");
                 $stop;
-            end else if (DataAdr != 32'd96) begin
+            end else if (DataAdr != 32'h80001060) begin
                 $display("Simulation failed");
                 $stop;
             end
